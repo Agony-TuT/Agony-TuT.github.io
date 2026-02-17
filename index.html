@@ -45,12 +45,10 @@
             <div class="en-name">Micheal</div>
             <p class="info">愿得一人心 白首不分离</p>
             <div class="links">
-                <a class="item">微信：Maiiii_TuT</a>
-                <a class="item">邮箱：2582353335@qq.com</a>
-                <a class="item">GitHub</a>
-                <a class="item">B站</a>
-                <a class="item">小红书</a>
-                <a class="item">个人介绍</a>
+                <a class="item" href="https://github.com/Agony-TuT" target="_blank">GitHub</a>
+                <a class="item" href="#" target="_blank">B站</a>
+                <a class="item" href="#" target="_blank">小红书</a>
+                <a class="item" href="#" target="_blank">个人介绍</a>
             </div>
         </div>
     </div>
@@ -59,23 +57,12 @@
     <audio id="bgm" loop preload="auto">
         <source src="https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_100KB_MP3.mp3" type="audio/mpeg">
     
-    
+
     <!-- 音乐开关按钮 -->
     <div class="music-control" onclick="toggleMusic()">播放音乐</div>
 
     <script>
         const bgm = document.getElementById('bgm');
-        // 页面加载后淡入播放（初始静音，避免自动播放限制）
-        document.addEventListener('DOMContentLoaded', () => {
-            bgm.volume = 0;
-            bgm.play().then(() => {
-                // 渐变增大音量
-                const fadeInterval = setInterval(() => {
-                    if (bgm.volume < 0.3) bgm.volume += 0.01;
-                    else clearInterval(fadeInterval);
-                }, 50);
-            }).catch(err => console.log('点击页面后播放音乐即可'));
-        });
         // 点击切换播放/暂停
         function toggleMusic() {
             const btn = document.querySelector('.music-control');
