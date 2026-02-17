@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马诣博 Micheal - 个人主页</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family: "PingFang SC","Microsoft YaHei",sans-serif}
+        body{background:#f0f7ff;color:#2c3e50;line-height:1.6}
+        .box{max-width:700px;margin:80px auto;padding:0 20px}
+        .card{background:#fff;padding:50px 35px;border-radius:20px;box-shadow:0 8px 25px rgba(100,150,255,0.1)}
+        .avatar{
+            width:110px;
+            height:110px;
+            border-radius:50%;
+            margin:0 auto 25px;
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .name{text-align:center;font-size:32px;font-weight:600;margin-bottom:8px}
+        .en-name{text-align:center;color:#74b9ff;font-size:18px;margin-bottom:20px}
+        .info{text-align:center;color:#636e72;margin-bottom:35px;font-size:15px}
+        .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+        .item{padding:16px;text-align:center;border-radius:12px;text-decoration:none;
+        color:#2d3436;background:#f8fcff;border:1px solid #dfe9ff;transition:0.3s}
+        .item:hover{background:#74b9ff;color:#fff;border-color:#74b9ff;transform:translateY(-3px)}
+        /* 音乐控制样式 */
+        .music-control{position:fixed;bottom:20px;right:20px;background:#74b9ff;color:#fff;padding:10px 15px;border-radius:20px;cursor:pointer;box-shadow:0 4px 10px rgba(116,185,255,0.5)}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="card">
+            <div class="avatar">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/ocean-cloud-tos/36a2c06d701041558015a5672ce50309.png">
+            </div>
+            <h1 class="name">马诣博</h1>
+            <div class="en-name">Micheal</div>
+            <p class="info">愿得一人心 白首不分离</p>
+            <div class="links">
+                <a class="item">微信：Maiiii_TuT</a>
+                <a class="item">邮箱：2582353335@qq.com</a>
+                <a class="item">GitHub</a>
+                <a class="item">B站</a>
+                <a class="item">小红书</a>
+                <a class="item">个人介绍</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 背景音乐核心代码 -->
+    <audio id="bgm" loop preload="auto">
+        <source src="https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_100KB_MP3.mp3" type="audio/mpeg">
+    
+    
+    <!-- 音乐开关按钮 -->
+    <div class="music-control" onclick="toggleMusic()">播放音乐</div>
+
+    <script>
+        const bgm = document.getElementById('bgm');
+        // 页面加载后淡入播放（初始静音，避免自动播放限制）
+        document.addEventListener('DOMContentLoaded', () => {
+            bgm.volume = 0;
+            bgm.play().then(() => {
+                // 渐变增大音量
+                const fadeInterval = setInterval(() => {
+                    if (bgm.volume < 0.3) bgm.volume += 0.01;
+                    else clearInterval(fadeInterval);
+                }, 50);
+            }).catch(err => console.log('点击页面后播放音乐即可'));
+        });
+        // 点击切换播放/暂停
+        function toggleMusic() {
+            const btn = document.querySelector('.music-control');
+            if (bgm.paused) {
+                bgm.play();
+                btn.innerText = '暂停音乐';
+            } else {
+                bgm.pause();
+                btn.innerText = '播放音乐';
+            }
+        }
+    </script>
+</body>
+</html>
